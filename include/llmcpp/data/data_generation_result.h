@@ -23,6 +23,7 @@
 #include "llmcpp/data/data_generation_status.h"
 
 #include <string>
+
 /** Namespace for llmcpp declarations. */
 namespace llmcpp
 {
@@ -34,6 +35,7 @@ namespace llmcpp
         {
             /** Final status of the compilation pass. */
             DataGenerationStatus m_status = DataGenerationStatus::Unchanged;
+
             /** Rewritten source emitted after successful generation. */
             std::string m_output;
         };

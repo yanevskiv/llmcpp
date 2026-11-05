@@ -24,11 +24,13 @@
 #include "llvm/ADT/SmallVector.h"
 
 #include <string>
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
     class CompilerInstance;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -44,6 +46,7 @@ namespace llmcpp
          * @return Zero on success.
          */
         static int run_cc1(llvm::ArrayRef<const char *> args, const char *argv0);
+
         /**
          * Adapt a Clang driver job to the in-process frontend entry point.
          *
@@ -51,6 +54,7 @@ namespace llmcpp
          * @return Zero on success.
          */
         static int execute_cc1_tool(llvm::SmallVectorImpl<const char *> &args);
+
         /**
          * Supply rewritten source for one frontend input file.
          *
@@ -58,6 +62,7 @@ namespace llmcpp
          * @param source Replacement source text.
          */
         static void set_rewritten_input(std::string input, std::string source);
+
         /**
          * Report whether any input has been rewritten.
          *
@@ -73,6 +78,7 @@ namespace llmcpp
          * @return True when annotation guards should be installed.
          */
         static bool compiles_cxx_source(const ::clang::CompilerInstance &ci);
+
         /**
          * Execute a frontend invocation with header annotation checks.
          *
@@ -80,6 +86,7 @@ namespace llmcpp
          * @return Whether Clang completed successfully.
          */
         static bool execute_guarded(::clang::CompilerInstance &ci);
+
         /** Anchor Clang resource-path discovery to this binary. */
         static void anchor();
     };

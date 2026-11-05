@@ -27,6 +27,7 @@
 
 #include <string>
 #include <vector>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -38,6 +39,7 @@ namespace llmcpp
      * @return Rewritten source text.
      */
     std::string apply_edits(llvm::StringRef source, std::vector<data::DataSourceEdit> &edits);
+
     /**
      * Remove trailing whitespace, outer blank lines, and common indentation.
      *
@@ -45,6 +47,7 @@ namespace llmcpp
      * @return Dedented text.
      */
     std::string dedent(llvm::StringRef text);
+
     /**
      * Dedent code and prefix every non-empty line.
      *
@@ -53,6 +56,7 @@ namespace llmcpp
      * @return Reindented text with newline-terminated lines.
      */
     std::string reindent(llvm::StringRef code, llvm::StringRef indent);
+
     /**
      * Get leading whitespace for the line containing an offset.
      *
@@ -61,6 +65,7 @@ namespace llmcpp
      * @return View of the line's leading whitespace.
      */
     llvm::StringRef line_indent(llvm::StringRef source, unsigned offset);
+
     /**
      * Check whether only whitespace precedes an offset on its line.
      *
@@ -69,6 +74,7 @@ namespace llmcpp
      * @return True when the offset is the first non-whitespace position.
      */
     bool first_on_line(llvm::StringRef source, unsigned offset);
+
     /**
      * Collapse whitespace runs and trim the result.
      *
@@ -76,6 +82,7 @@ namespace llmcpp
      * @return Single-line normalized text.
      */
     std::string collapse_whitespace(llvm::StringRef text);
+
     /**
      * Compute a lowercase SHA-256 digest.
      *

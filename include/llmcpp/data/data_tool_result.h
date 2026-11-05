@@ -21,6 +21,7 @@
 #define LLMCPP_DATA_TOOL_RESULT_H
 
 #include <string>
+
 /** Namespace for llmcpp declarations. */
 namespace llmcpp
 {
@@ -32,6 +33,7 @@ namespace llmcpp
         {
             /** Textual response returned to the agent. */
             std::string m_text;
+
             /** Whether the response represents a tool error. */
             bool m_is_error = false;
         };

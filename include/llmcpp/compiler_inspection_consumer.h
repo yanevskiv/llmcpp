@@ -23,11 +23,13 @@
 #include "llmcpp/compiler_sandbox.h"
 
 #include "clang/AST/ASTConsumer.h"
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
     class CompilerInstance;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -42,6 +44,7 @@ namespace llmcpp
          * @param inspect Callback invoked for a completed AST.
          */
         CompilerInspectionConsumer(::clang::CompilerInstance &ci, InspectFn inspect);
+
         /**
          * Run semantic inspection for the completed translation unit.
          *
@@ -52,6 +55,7 @@ namespace llmcpp
     private:
         /** Active shadow compiler. */
         ::clang::CompilerInstance &m_ci;
+
         /** Callback invoked after successful parsing. */
         InspectFn m_inspect;
     };

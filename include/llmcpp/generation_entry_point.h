@@ -24,6 +24,7 @@
 #include "llmcpp/data/data_generation_result.h"
 
 #include "llvm/ADT/ArrayRef.h"
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {

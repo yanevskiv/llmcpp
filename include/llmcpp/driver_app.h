@@ -21,6 +21,7 @@
 #define LLMCPP_DRIVER_APP_H
 
 #include <string>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -35,6 +36,7 @@ namespace llmcpp
          * @param argv Process argument vector.
          */
         DriverApp(int argc, char **argv);
+
         /**
          * Run the llmc++ driver.
          *
@@ -49,12 +51,15 @@ namespace llmcpp
          * @return Absolute executable path.
          */
         std::string executable_path() const;
+
         /**
          * Anchor executable-path discovery to this binary.
          */
         static void anchor();
+
         /** Process argument count. */
         int m_argc;
+
         /** Process argument vector. */
         char **m_argv;
     };

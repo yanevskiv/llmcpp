@@ -23,6 +23,7 @@
 #include "clang/Frontend/FrontendAction.h"
 
 #include <memory>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {

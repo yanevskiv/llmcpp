@@ -31,6 +31,7 @@
 #include <optional>
 #include <string>
 #include <sys/types.h>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -40,6 +41,7 @@ namespace llmcpp
      * @return JSON array of tool schemas.
      */
     llvm::json::Array tool_definitions();
+
     /** Selects native generation or owns an external agent connection. */
     class AgentSession
     {
@@ -50,8 +52,10 @@ namespace llmcpp
          * @param opts Driver options controlling the agent process and limits.
          */
         explicit AgentSession(const data::DataGenerationOptions &opts);
+
         /** Close the connection and reap the agent process. */
         ~AgentSession();
+
         /**
          * Send a generation request and serve tool calls until completion.
          *
@@ -63,6 +67,7 @@ namespace llmcpp
          */
         bool generate(llvm::json::Object task, AgentToolHandler &tools,
                       data::DataAgentOutcome &result, std::string &error);
+
         /**
          * Get the model identifier reported during initialization.
          *
@@ -81,6 +86,7 @@ namespace llmcpp
          * @return True when the agent is ready.
          */
         bool start(std::string &error);
+
         /**
          * Close and reap the agent process.
          *
@@ -88,6 +94,7 @@ namespace llmcpp
          * @return Human-readable process exit information.
          */
         std::string stop(bool shouldKill);
+
         /**
          * Send one JSON-RPC message.
          *
@@ -96,6 +103,7 @@ namespace llmcpp
          * @return True when the complete message was written.
          */
         bool send(llvm::json::Value message, std::string &error);
+
         /**
          * Receive one JSON-RPC message before a deadline.
          *
@@ -105,6 +113,7 @@ namespace llmcpp
          */
         std::optional<llvm::json::Value> receive(std::chrono::steady_clock::time_point deadline,
                                                  std::string &error);
+
         /**
          * Handle one request, notification, or response from the agent.
          *
@@ -116,24 +125,32 @@ namespace llmcpp
          */
         bool handle_incoming(const llvm::json::Object &message, AgentToolHandler *tools,
                              unsigned &toolCalls, std::string &error);
+
         /**
          * Resolve the configured agent command.
          *
          * @return Shell command used to start the agent.
          */
         std::string command() const;
+
         /** Immutable options controlling the agent process. */
         const data::DataGenerationOptions &m_opts;
+
         /** Connected external-agent socket, or -1 when disconnected. */
         int m_fd = -1;
+
         /** External-agent process identifier, or -1 before startup. */
         pid_t m_pid = -1;
+
         /** Whether the active request exceeded its deadline. */
         bool m_timed_out = false;
+
         /** Partial bytes buffered while receiving JSON-RPC frames. */
         std::string m_buffer;
+
         /** Model identifier reported by the agent. */
         std::string m_model;
+
         /** Next outgoing JSON-RPC request identifier. */
         unsigned m_next_id = 1;
     };

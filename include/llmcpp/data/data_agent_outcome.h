@@ -21,6 +21,7 @@
 #define LLMCPP_DATA_AGENT_OUTCOME_H
 
 #include <string>
+
 /** Namespace for llmcpp declarations. */
 namespace llmcpp
 {
@@ -32,10 +33,13 @@ namespace llmcpp
         {
             /** Completion status reported by the agent. */
             std::string m_status;
+
             /** Human-readable completion message. */
             std::string m_message;
+
             /** Model identifier reported by the agent. */
             std::string m_model;
+
             /** Number of tool calls serviced during generation. */
             unsigned m_tool_calls = 0;
         };

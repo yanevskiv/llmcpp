@@ -21,6 +21,7 @@
 #define LLMCPP_DATA_SOURCE_EDIT_H
 
 #include <string>
+
 /** Namespace for llmcpp declarations. */
 namespace llmcpp
 {
@@ -32,10 +33,13 @@ namespace llmcpp
         {
             /** First replaced source offset. */
             unsigned m_begin;
+
             /** Offset just after the replaced source. */
             unsigned m_end;
+
             /** Replacement text. */
             std::string m_text;
+
             /** Offset of this edit after prior edits are applied. */
             unsigned m_new_begin = 0;
         };

@@ -27,6 +27,7 @@
 #include "llvm/Support/JSON.h"
 
 #include <string>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -39,6 +40,7 @@ namespace llmcpp
      * @return True when generation should use the native API client.
      */
     bool use_native_openai(const data::DataGenerationOptions &opts);
+
     /**
      * Run one generation loop directly against the OpenAI Responses API.
      *

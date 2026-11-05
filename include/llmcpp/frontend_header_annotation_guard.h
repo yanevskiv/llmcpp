@@ -22,11 +22,13 @@
 #define LLMCPP_FRONTEND_HEADER_ANNOTATION_GUARD_H
 
 #include "clang/Lex/PPCallbacks.h"
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
     class CompilerInstance;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -40,6 +42,7 @@ namespace llmcpp
          * @param ci Active compiler instance.
          */
         explicit FrontendHeaderAnnotationGuard(::clang::CompilerInstance &ci);
+
         /**
          * Diagnose an unsupported llm annotation macro expansion.
          *

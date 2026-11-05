@@ -25,6 +25,7 @@
 #include "clang/Basic/SourceLocation.h"
 
 #include <string>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -36,6 +37,7 @@ namespace llmcpp
      * @return Source-like spelling of the type.
      */
     std::string print_type(::clang::QualType ty, const ::clang::ASTContext &ctx);
+
     /**
      * Format a declaration without its body.
      *
@@ -44,6 +46,7 @@ namespace llmcpp
      * @return Single-line declaration text.
      */
     std::string print_decl(const ::clang::Decl *d, const ::clang::ASTContext &ctx);
+
     /**
      * Return a human-readable declaration kind.
      *
@@ -51,6 +54,7 @@ namespace llmcpp
      * @return Stable kind label.
      */
     std::string kind_name(const ::clang::NamedDecl *d);
+
     /**
      * Format a C++ access specifier.
      *
@@ -58,6 +62,7 @@ namespace llmcpp
      * @return Static access label.
      */
     const char *access_name(::clang::AccessSpecifier as);
+
     /**
      * Check whether a declaration is accessible from a declaration context.
      *
@@ -66,6 +71,7 @@ namespace llmcpp
      * @return True when ordinary access control permits the reference.
      */
     bool accessible_from(const ::clang::NamedDecl *d, const ::clang::DeclContext *from);
+
     /**
      * Format a function signature.
      *
@@ -74,6 +80,7 @@ namespace llmcpp
      * @return Qualified function signature.
      */
     std::string function_signature(const ::clang::FunctionDecl *fd, const ::clang::ASTContext &ctx);
+
     /**
      * Format a lambda call signature.
      *
@@ -82,6 +89,7 @@ namespace llmcpp
      * @return Lambda signature.
      */
     std::string lambda_signature(const ::clang::LambdaExpr *le, const ::clang::ASTContext &ctx);
+
     /**
      * Format a source location.
      *

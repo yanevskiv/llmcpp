@@ -26,6 +26,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+
 /** Namespace for llmcpp integration-test support. */
 namespace llmcpp::test
 {
@@ -35,13 +36,16 @@ namespace llmcpp::test
     public:
         /** Initialize the isolated workspace. */
         TestWorkspace();
+
         /** Stop and clean up the isolated workspace. */
         ~TestWorkspace();
+
         /**
          * Get the workspace directory.
          * @return Isolated fixture directory.
          */
         const std::filesystem::path &path() const;
+
         /**
          * Write a source fixture into a workspace test file.
          * @param fixture Numbered fixture filename.
@@ -51,6 +55,7 @@ namespace llmcpp::test
         void
         write_fixture(const std::string &fixture, const std::string &target,
                       const std::vector<std::pair<std::string, std::string>> &replacements = {});
+
         /**
          * Run a child command.
          * @param executable Program to execute.
@@ -61,6 +66,7 @@ namespace llmcpp::test
         TestCommandResult
         run(const std::string &executable, const std::vector<std::string> &arguments = {},
             const std::vector<std::pair<std::string, std::string>> &environment = {});
+
         /**
          * Run llmc++.
          * @param arguments Compiler arguments.
@@ -70,6 +76,7 @@ namespace llmcpp::test
         TestCommandResult
         llmcpp(const std::vector<std::string> &arguments,
                const std::vector<std::pair<std::string, std::string>> &environment = {});
+
         /**
          * Run llmc++ with the scripted agent.
          * @param script Relative JSON script path.
@@ -81,6 +88,7 @@ namespace llmcpp::test
     private:
         /** Isolated fixture directory. */
         std::filesystem::path m_root;
+
         /** Sequence number for command output files. */
         unsigned m_command = 0;
     };

@@ -25,6 +25,7 @@
 #include "llvm/Support/raw_ostream.h"
 
 #include <string>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -40,6 +41,7 @@ namespace llmcpp
          * @param label Optional source label for diagnostics outside the region.
          */
         CompilerDiagnosticCollector(unsigned begin, unsigned end, llvm::StringRef label);
+
         /**
          * Format diagnostics while filtering unrelated warnings and notes.
          *
@@ -48,22 +50,29 @@ namespace llmcpp
          */
         void HandleDiagnostic(::clang::DiagnosticsEngine::Level level,
                               const ::clang::Diagnostic &info) override;
+
         /** Number of retained error diagnostics. */
         unsigned m_errors = 0;
+
         /** Number of retained warning diagnostics. */
         unsigned m_warnings = 0;
+
         /** Accumulated formatted diagnostic text. */
         std::string m_text;
+
         /** Stream writing directly into formatted diagnostic text. */
         llvm::raw_string_ostream m_os{m_text};
 
     private:
         /** First offset of the generated source region. */
         unsigned m_begin;
+
         /** Offset just after the generated source region. */
         unsigned m_end;
+
         /** Optional label for diagnostics outside the generated region. */
         llvm::StringRef m_label;
+
         /** Whether the preceding retained diagnostic was not a note. */
         bool m_last_kept = false;
     };

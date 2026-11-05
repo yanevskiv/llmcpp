@@ -24,6 +24,7 @@
 
 #include "llvm/ADT/StringRef.h"
 #include "llvm/Support/JSON.h"
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -33,6 +34,7 @@ namespace llmcpp
     public:
         /** Enable safe destruction through a base pointer. */
         virtual ~AgentToolHandler() = default;
+
         /**
          * Execute a named compiler-context tool.
          *

@@ -48,6 +48,7 @@ RAW_STRING = re.compile(
 BRACE = re.compile(r"[{}]")
 TYPE_DECLARATION = re.compile(r"^(?:namespace|class|struct|enum|union)\b")
 LAMBDA_SIGNATURE = re.compile(r"\]\s*(?:\([^)]*\))?\s*$")
+ACCESS_LABEL = re.compile(r"^\s*(?:public|private|protected)\s*:$")
 
 
 # Collect the C++ files governed by the style contract.
@@ -200,7 +201,7 @@ def line_number(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-# Check that Doxygen blocks immediately follow the preceding declaration.
+# Check that a blank line separates each Doxygen block from what precedes it.
 def check_doxygen_spacing(
     path: pathlib.Path, text: str, errors: list[str]
 ) -> None:
@@ -212,11 +213,21 @@ def check_doxygen_spacing(
         while preceding_lines and not preceding_lines[-1].strip():
             blank_lines += 1
             preceding_lines.pop()
+        if not preceding_lines:
+            continue
 
-        if blank_lines:
+        previous = preceding_lines[-1].rstrip()
+        opens_scope = previous.endswith("{") or bool(ACCESS_LABEL.match(previous))
+        if opens_scope and blank_lines:
             errors.append(
                 f"{relative_path}:{line_number(text, match.start())}: "
-                "Doxygen documentation must not have a preceding blank line"
+                "Doxygen documentation must not have a blank line after an opening "
+                "brace or an access label"
+            )
+        elif not opens_scope and blank_lines != 1:
+            errors.append(
+                f"{relative_path}:{line_number(text, match.start())}: "
+                "Doxygen documentation must have exactly one preceding blank line"
             )
 
 

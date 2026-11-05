@@ -21,11 +21,13 @@
 #define LLMCPP_FRONTEND_GENERATION_CONSUMER_H
 
 #include "clang/AST/ASTConsumer.h"
+
 /** Namespace for required llmcpp forward declarations. */
 namespace llmcpp
 {
     class GenerationPass;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -39,6 +41,7 @@ namespace llmcpp
          * @param pass Active compilation pass.
          */
         explicit FrontendGenerationConsumer(GenerationPass &pass);
+
         /**
          * Dispatch the parsed AST to the pass.
          *

@@ -27,6 +27,7 @@
 #include "llvm/ADT/StringRef.h"
 
 #include <string>
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
@@ -35,6 +36,7 @@ namespace clang
     class TypeAliasDecl;
     class QualType;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -49,6 +51,7 @@ namespace llmcpp
          * @param t data::DataGenerationTarget whose lexical context should be used.
          */
         CompilerTypeInspector(GenerationContext &state, data::DataGenerationTarget &t);
+
         /**
          * Describe the properties of a type visible at the target.
          *
@@ -56,6 +59,7 @@ namespace llmcpp
          * @return Tool response containing structured type information.
          */
         data::DataToolResult describe_type(llvm::StringRef type);
+
         /**
          * List the members visible on a record type.
          *
@@ -68,6 +72,7 @@ namespace llmcpp
         using ProbeFn =
             llvm::function_ref<std::string(::clang::ASTContext &, ::clang::Sema &,
                                            ::clang::QualType, const ::clang::TypeAliasDecl *)>;
+
         /**
          * Resolve a source-level type and run an inspection callback.
          *
@@ -76,8 +81,10 @@ namespace llmcpp
          * @return Tool response produced by the callback or compiler diagnostics.
          */
         data::DataToolResult with_probe_type(llvm::StringRef type, ProbeFn fn);
+
         /** Shared state for the active translation unit. */
         GenerationContext &m_state;
+
         /** data::DataGenerationTarget whose lexical context is inspected. */
         data::DataGenerationTarget &m_target;
     };

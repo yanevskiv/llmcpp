@@ -28,6 +28,7 @@
 
 #include <string>
 #include <vector>
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -41,6 +42,7 @@ namespace llmcpp
          * @param executable Absolute path of the llmc++ executable.
          */
         explicit DriverOptions(std::string executable);
+
         /**
          * Parse arguments following the executable name.
          *
@@ -49,6 +51,7 @@ namespace llmcpp
          * @return Whether every llmc++ option was valid.
          */
         bool parse(llvm::ArrayRef<const char *> args, std::string &error);
+
         /**
          * Build arguments for Clang's driver.
          *
@@ -58,29 +61,34 @@ namespace llmcpp
          */
         std::vector<const char *> driver_arguments(const char *argv0,
                                                    llvm::StringRef resourceDir) const;
+
         /**
          * Return llmc++ generation options.
          *
          * @return Immutable generation options.
          */
         const data::DataGenerationOptions &options() const;
+
         /**
          * Return the requested generated-source output path.
          *
          * @return Empty when the default output name should be used.
          */
         const std::string &output_path() const;
+
         /**
          * Report whether the forwarded invocation requests preprocessing.
          *
          * @return True when `-E` was supplied.
          */
         bool wants_preprocess() const;
+
         /**
          * Report whether driver help was requested.
          * @return True when a help option was supplied.
          */
         bool wants_help() const;
+
         /**
          * Print options handled by llmc++ rather than Clang.
          * @param stream Destination for command-line help.
@@ -94,6 +102,7 @@ namespace llmcpp
          * @return Whether every supplied default was valid.
          */
         bool parse_environment(std::string &error);
+
         /**
          * Parse a boolean option with an optional explicit value.
          * @param arg Argument to inspect.
@@ -101,12 +110,14 @@ namespace llmcpp
          * @return Whether the argument names a boolean option.
          */
         bool parse_boolean_option(llvm::StringRef arg, std::string &error);
+
         /**
          * Resolve prompt files and agent configuration.
          * @param error Destination for file and JSON diagnostics.
          * @return Whether configuration was valid.
          */
         bool resolve_configuration(std::string &error);
+
         /**
          * Parse one llmc++-specific argument.
          *
@@ -115,6 +126,7 @@ namespace llmcpp
          * @return True when arg was an llmc++ option.
          */
         bool parse_llm_option(llvm::StringRef arg, std::string &error);
+
         /**
          * Parse a decimal unsigned option value.
          *
@@ -123,18 +135,25 @@ namespace llmcpp
          * @return True when value is a valid decimal unsigned integer.
          */
         static bool parse_unsigned(llvm::StringRef value, unsigned &out);
+
         /** Options that control generation and agent behavior. */
         data::DataGenerationOptions m_options;
+
         /** Arguments forwarded unchanged to Clang's driver. */
         std::vector<std::string> m_clang_args;
+
         /** Explicit output path used by generated-source mode. */
         std::string m_output_path;
+
         /** Whether the forwarded invocation requests preprocessing. */
         bool m_wants_preprocess = false;
+
         /** Whether the caller requested driver help. */
         bool m_wants_help = false;
+
         /** Whether the caller explicitly selected a Clang driver mode. */
         bool m_has_driver_mode = false;
+
         /** Whether the caller explicitly selected a Clang resource directory. */
         bool m_has_resource_dir = false;
     };

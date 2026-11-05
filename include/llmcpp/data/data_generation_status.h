@@ -19,6 +19,7 @@
 
 #ifndef LLMCPP_DATA_GENERATION_STATUS_H
 #define LLMCPP_DATA_GENERATION_STATUS_H
+
 /** Namespace for llmcpp declarations. */
 namespace llmcpp
 {

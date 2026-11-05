@@ -21,11 +21,13 @@
 #define LLMCPP_COMPILER_TYPE_PROBE_FINDER_H
 
 #include "clang/AST/RecursiveASTVisitor.h"
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
     class TypeAliasDecl;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -40,6 +42,7 @@ namespace llmcpp
          * @return Whether traversal should continue.
          */
         bool VisitTypeAliasDecl(::clang::TypeAliasDecl *declaration);
+
         /** Generated probe alias found during AST traversal. */
         const ::clang::TypeAliasDecl *m_found = nullptr;
     };

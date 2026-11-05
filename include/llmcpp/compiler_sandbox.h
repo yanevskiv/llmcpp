@@ -28,17 +28,20 @@
 
 #include <string>
 #include <vector>
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
     class ASTContext;
     class Sema;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
     /** Invokes semantic inspection after successful shadow compilation. */
     using InspectFn = llvm::function_ref<void(::clang::ASTContext &, ::clang::Sema &)>;
+
     /** Compiles modified copies of a translation unit without mutating live Sema state. */
     class CompilerSandbox
     {
@@ -52,6 +55,7 @@ namespace llmcpp
          */
         CompilerSandbox(std::vector<std::string> cc1Args, std::string mainFile,
                         std::string executable);
+
         /**
          * Compile replacement source and optionally inspect its AST.
          *
@@ -71,8 +75,10 @@ namespace llmcpp
     private:
         /** Original Clang frontend arguments. */
         std::vector<std::string> m_args;
+
         /** Main source file as spelled by the driver. */
         std::string m_main_file;
+
         /** Absolute path to the llmc++ executable. */
         std::string m_executable;
     };

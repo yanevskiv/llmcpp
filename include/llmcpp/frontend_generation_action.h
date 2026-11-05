@@ -21,11 +21,13 @@
 #define LLMCPP_FRONTEND_GENERATION_ACTION_H
 
 #include "clang/Frontend/FrontendAction.h"
+
 /** Namespace for required llmcpp forward declarations. */
 namespace llmcpp
 {
     class GenerationPass;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {

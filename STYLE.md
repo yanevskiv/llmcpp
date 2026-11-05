@@ -55,7 +55,7 @@
 - Document every namespace directly above its declaration with `/** ... */` in headers.
 - Document every source namespace with a short `// Namespace for ...` comment.
 - Document every data member and aggregate field, including private state, with a concise Doxygen block.
-- Put no blank line before a Doxygen block.
+- Put one blank line before a Doxygen block, except right after an opening brace `{` or an access label.
 - Indent a field's block and declaration one four-space level inside its class or struct.
 - Give every named function or method parameter one `@param` entry.
 - Give non-`void` functions an `@return` entry.

@@ -23,6 +23,7 @@
 #include "clang/Basic/SourceLocation.h"
 
 #include <string>
+
 /** Namespace for llmcpp declarations. */
 namespace llmcpp
 {
@@ -34,10 +35,13 @@ namespace llmcpp
         {
             /** Source location of the include directive's hash token. */
             ::clang::SourceLocation m_hash_loc;
+
             /** Include filename as written in source. */
             std::string m_spelled;
+
             /** Resolved path of the included file. */
             std::string m_path;
+
             /** Whether the directive belongs to the main source file. */
             bool m_from_main_file = false;
         };

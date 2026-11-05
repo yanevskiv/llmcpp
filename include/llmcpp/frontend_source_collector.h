@@ -25,11 +25,13 @@
 #include "clang/Lex/PPCallbacks.h"
 
 #include <vector>
+
 /** Namespace for required Clang forward declarations. */
 namespace clang
 {
     class SourceManager;
 }
+
 /** Namespace for llmcpp public interfaces. */
 namespace llmcpp
 {
@@ -47,6 +49,7 @@ namespace llmcpp
         FrontendSourceCollector(::clang::SourceManager &sourceManager,
                                 std::vector<::clang::SourceLocation> &keywords,
                                 std::vector<data::DataIncludeDirective> &includes);
+
         /**
          * Record an annotation macro expansion.
          *
@@ -57,6 +60,7 @@ namespace llmcpp
          */
         void MacroExpands(const ::clang::Token &name, const ::clang::MacroDefinition &definition,
                           ::clang::SourceRange range, const ::clang::MacroArgs *args) override;
+
         /**
          * Record an include directive and resolved file path.
          *
@@ -83,8 +87,10 @@ namespace llmcpp
     private:
         /** Source manager used to classify include locations. */
         ::clang::SourceManager &m_source_manager;
+
         /** Destination for observed annotation locations. */
         std::vector<::clang::SourceLocation> &m_keywords;
+
         /** Destination for observed include records. */
         std::vector<data::DataIncludeDirective> &m_includes;
     };
