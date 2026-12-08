@@ -97,28 +97,30 @@ The code was generated at compile time so `./main` will always print the same te
 
 ## Examples
 
+Eight examples cover the core workflow, from a generated greeting to a custom
+agent. Each C++ file is a complete program. Compile from the project root with a
+configured backend, for example:
+
+```sh
+llmc++ examples/01_hello.cpp -o hello
+./hello
+```
+
 | Example | What it shows |
 | --- | --- |
 | [Hello](examples/01_hello.cpp) | The smallest complete program. |
 | [Clamp](examples/02_clamp.cpp) | Parameters and a return value. |
-| [Inferred square root](examples/03_square_root.cpp) | Conventional behavior inferred from an empty prompt. |
-| [Impossible request](examples/04_impossible_request.cpp) | Compile checks cannot establish whether a request is achievable. |
-| [Missing include](examples/05_missing_include.cpp) | Generated bodies cannot use unavailable types. |
-| [Composed functions](examples/06_composed_functions.cpp) | Calling one generated function from another. |
-| [Inventory reservation](examples/07_inventory.cpp) | Reading and updating private member state. |
-| [Interval merging](examples/08_merge_intervals.cpp) | An algorithm over a project-defined record. |
-| [Capturing lambda](examples/09_capturing_lambda.cpp) | Using a captured value in an STL algorithm. |
-| [Shortest path](examples/10_shortest_path.cpp) | A larger graph algorithm. |
-| [Top-k selection](examples/11_top_k_by.cpp) | A range template with a projection. |
-| [Projected frequency table](examples/12_projected_frequency_table.cpp) | An iterator template with a dependent return type. |
-| [System prompt](examples/13_system_prompt.cpp) | Replacing the compiler's generation instructions. |
-| [Project rules](examples/14_append_prompt.cpp) | Appending rules to the built-in instructions. |
-| [Model selection](examples/15_model.cpp) | Choosing a model for one function. |
-| [Cache policy](examples/16_cache_policy.cpp) | Disabling caching or naming a cache policy per function. |
-| [Generation limits](examples/17_generation_limits.cpp) | Setting attempts and timeout for one function. |
-| [Custom Python agent](examples/18_custom_agent.cpp) | Connecting a tool-capable local model server through the public protocol. |
-| [Transcript replay](examples/19_transcript.cpp) | Recording and replaying compiler tool calls without contacting a model. |
-| [Agent configuration](examples/20_agent_configuration.cpp) | Configuring the selected backend with a JSON file. |
+| [Composed functions](examples/03_composed_functions.cpp) | Calling one generated function from another. |
+| [Inventory reservation](examples/04_inventory.cpp) | Reading and updating private member state. |
+| [Capturing lambda](examples/05_capturing_lambda.cpp) | Using a captured value in an STL algorithm. |
+| [Projected frequency table](examples/06_projected_frequency_table.cpp) | An iterator template with a dependent return type. |
+| [Cache policy](examples/07_cache_policy.cpp) | Disabling caching or salting the cache identity per function. |
+| [Custom Python agent](examples/08_custom_agent.cpp) | Connecting a tool-capable local model server through the public protocol. |
+
+The custom agent example includes its own compile command and requires the
+server configuration described in [How to write an agent](docs/how_to_write_an_agent.md).
+For model selection, prompts, generation limits, and transcript replay, see the
+options below and [How to use driver options and caching](docs/how_to_use_driver_options_and_caching.md).
 
 ## Options
 

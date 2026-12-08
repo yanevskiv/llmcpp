@@ -1,8 +1,8 @@
 /*
  * C++ header for inventory reservations.
  */
-#ifndef EXAMPLES_EXAMPLE07_INVENTORY_H
-#define EXAMPLES_EXAMPLE07_INVENTORY_H
+#ifndef EXAMPLES_EXAMPLE04_INVENTORY_H
+#define EXAMPLES_EXAMPLE04_INVENTORY_H
 /** Class for reserving units from a fixed stock. */
 class Inventory
 {

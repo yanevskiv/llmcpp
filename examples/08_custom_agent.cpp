@@ -1,9 +1,9 @@
 /*
  * C++ file for using a Python agent with a local model server.
  * Compile from the project root:
- * llmc++ -fllm-agent='python3 examples/python/18_agent.py' \
- *        -fllm-agent-config=examples/json/18_config.json \
- *        examples/18_custom_agent.cpp
+ * llmc++ -fllm-agent='python3 examples/python/08_agent.py' \
+ *        -fllm-agent-config=examples/json/08_config.json \
+ *        examples/08_custom_agent.cpp
  */
 
 #include <iostream>
